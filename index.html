@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiamNet - Klong-Web 2001 // G-Corp Staging</title>
+  <style>
+    :root {
+      --bg: #1b2430;
+      --win: #d4d0c8;
+      --win-dark: #808080;
+      --win-light: #ffffff;
+      --navy: #0a246a;
+      --crt-green: #69f0ae;
+      --amber: #ffb300;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: #111;
+      font-family: "Tahoma", "MS Sans Serif", sans-serif;
+    }
+    .browser {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--win);
+      border: 2px solid var(--win-light);
+      box-shadow: 2px 2px 0 #000;
+    }
+    .titlebar {
+      background: linear-gradient(90deg, var(--navy), #3a6ea5);
+      color: #fff;
+      padding: 4px 8px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .address-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--win-dark);
+      align-items: center;
+      font-size: 12px;
+    }
+    .address-bar input {
+      flex: 1;
+      padding: 3px 6px;
+      background: #fff;
+      border: 2px inset var(--win-light);
+      font-family: monospace;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      min-height: 520px;
+    }
+    .sidebar {
+      padding: 10px;
+      border-right: 1px solid var(--win-dark);
+      background: #c7c3ba;
+      font-size: 12px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+      color: #0000ee;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .main {
+      padding: 14px;
+      background: #ece9d8;
+    }
+    .ad-banner {
+      background: linear-gradient(90deg, #ff8f00, #ffd54f, #e65100);
+      border: 2px outset #fff;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .ad-banner strong { font-size: 18px; color: #1b0000; }
+    .ad-code { font-family: monospace; font-size: 11px; opacity: 0.75; }
+    .terminal {
+      background: #07110c;
+      color: var(--crt-green);
+      border: 2px inset #2b4436;
+      padding: 14px;
+      font-family: "Courier New", monospace;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .node {
+      border: 1px solid #1e4632;
+      padding: 8px;
+      background: rgba(16, 42, 28, 0.55);
+      font-size: 12px;
+    }
+    .node input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 4px;
+      background: #030805;
+      color: var(--crt-green);
+      border: 1px solid #3c7d5c;
+      font-family: monospace;
+    }
+    button {
+      margin-top: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .status { font-size: 11px; margin-top: 4px; color: var(--amber); }
+    .drawer {
+      margin-top: 12px;
+      background: #fffde7;
+      border: 1px solid #b8a84b;
+      padding: 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="browser">
+    <div class="titlebar">
+      <span>SiamNet - Thailand's Internet Service - Klong-Web 2001</span>
+      <span>[_] [X]</span>
+    </div>
+    <div class="address-bar">
+      <span>ที่อยู่:</span>
+      <input id="urlInput" value="http://www.siamnet.co.th/mirror/gc-073" readonly />
+      <button onclick="pingMirror()">ไปที่</button>
+    </div>
+    <div class="layout">
+      <aside class="sidebar">
+        <div><strong>เมนูหลัก</strong></div>
+        <a onclick="showTab('portal')">หน้าแรก SiamNet</a>
+        <a onclick="showTab('mirror')">Malt-Max Mirror</a>
+        <a onclick="showTab('terminal')">G-Corp Nodes (20)</a>
+        <hr />
+        <div style="font-size:11px;color:#333;">
+          Call Center:<br />0-2610-6789<br /><br />
+          Ref: <span id="refCode">GC-073</span>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="ad-banner" onclick="showTab('mirror')">
+          <div>
+            <div><strong>MALT-MAX 2001</strong> — อร่อย สดชื่น...ในแบบคุณ</div>
+            <div style="font-size:12px;">คลิกเพื่อเข้าสู่หน้าโปรโมต / บันทึกมิเรอร์</div>
+          </div>
+          <div class="ad-code">GC-073</div>
+        </div>
+
+        <section id="tab-portal">
+          <h3>ยินดีต้อนรับสู่ SiamNet / Klong-Web 2001</h3>
+          <p>บันทึกการซ่อมบำรุงล็อต 73 ถูกย้ายไปที่แท็บ <strong>G-Corp Nodes (20)</strong> กรุณาตรวจสอบแฮช SHA-256 ของแต่ละโหนดก่อนส่งรายงาน</p>
+        </section>
+
+        <section id="tab-mirror" style="display:none;">
+          <h3>Malt-Max Hidden Mirror // GC-073</h3>
+          <p>รหัสอ้างอิงเริ่มต้น: <code>47-43-73</code> — ใช้สำหรับซ้อมทดสอบระบบตรวจคำตอบฝั่งไคลเอนต์</p>
+        </section>
+
+        <section id="tab-terminal" style="display:none;">
+          <div class="terminal">
+            <div><strong>G-CORP // SUBJECT 73 STAGING MATRIX (20 NODES)</strong></div>
+            <div id="progressText" style="font-size:12px;margin-top:4px;">ปลดล็อกแล้ว: 0 / 20</div>
+            <div class="grid" id="nodeGrid"></div>
+          </div>
+        </section>
+
+        <details class="drawer">
+          <summary><strong>Field Notes (คำใบ้ / รีเซ็ต)</strong></summary>
+          <p>ไฟล์นี้รวมอยู่ในแพ็ก ZIP สำหรับอัปโหลดขึ้น GitHub Pages หรือ Netlify Drop ได้ทันที คุณสามารถแก้ค่า <code>PUZZLE_HASHES</code> ในสคริปต์เพื่อตั้งรหัสผ่านของแต่ละด่านเอง</p>
+          <button onclick="resetProgress()">ล้างความคืบหน้า (localStorage)</button>
+        </details>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "siamnet_gc073_nodes_v1";
+    const nodes = Array.from({ length: 20 }, (_, i) => ({
+      id: i + 1,
+      code: "N" + String(i + 1).padStart(2, "0"),
+      hint: i === 0 ? "ลองรหัส GC-073" : "ตรวจเบาะแสโหนดที่ " + (i + 1)
+    }));
+
+    // แทนที่ด้วย SHA-256 ของคำตอบจริงที่ต้องการให้ผู้เล่นกรอก
+    const PUZZLE_HASHES = {
+      1: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    };
+
+    let solved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text.trim().toUpperCase()));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function showTab(name) {
+      ["portal", "mirror", "terminal"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = t === name ? "block" : "none";
+      });
+      document.getElementById("urlInput").value = "http://www.siamnet.co.th/" + name;
+    }
+
+    function pingMirror() {
+      showTab("mirror");
+    }
+
+    function renderNodes() {
+      const grid = document.getElementById("nodeGrid");
+      grid.innerHTML = "";
+      let count = 0;
+      nodes.forEach(n => {
+        if (solved[n.id]) count++;
+        const div = document.createElement("div");
+        div.className = "node";
+        div.innerHTML = `
+          <div><strong>${n.code}</strong> ${solved[n.id] ? "[OK]" : "[LOCKED]"}</div>
+          <div style="font-size:11px;color:#9fd8b8;">${n.hint}</div>
+          <input id="in-${n.id}" placeholder="กรอกรหัส..." ${solved[n.id] ? "disabled" : ""} />
+          <button onclick="checkNode(${n.id})" ${solved[n.id] ? "disabled" : ""}>ยืนยัน</button>
+          <div class="status" id="st-${n.id}">${solved[n.id] ? "ผ่านแล้ว" : ""}</div>
+        `;
+        grid.appendChild(div);
+      });
+      document.getElementById("progressText").textContent = `ปลดล็อกแล้ว: ${count} / 20`;
+    }
+
+    async function checkNode(id) {
+      const val = document.getElementById("in-" + id).value;
+      const h = await sha256(val);
+      const st = document.getElementById("st-" + id);
+      if (PUZZLE_HASHES[id] && h === PUZZLE_HASHES[id]) {
+        solved[id] = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(solved));
+        renderNodes();
+      } else {
+        const msgs = ["ผิด — ลองใหม่อีกที", "สัญญาณเพี้ยน", "รหัสไม่ตรงกับล็อต 73"];
+        st.textContent = msgs[id % msgs.length];
+      }
+    }
+
+    function resetProgress() {
+      solved = {};
+      localStorage.removeItem(STORAGE_KEY);
+      renderNodes();
+    }
+
+    renderNodes();
+  </script>
+</body>
+</html>
